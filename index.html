@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winchester Unknown Photos — Location Identification Archive</title>
+  <meta name="description" content="Location research and archival identification of 35 historic photographs (31 unique scenes) in and around Winchester, Hampshire." />
+  <meta property="og:title" content="Winchester Unknown Photos — Location Archive" />
+  <meta property="og:description" content="Location analysis of 31 unique archival scenes from Winchester, including confirmed identifications for 51 Andover Road (Will West's Poole Pottery fish shop), Staple Gardens, Hyde Close, St Bartholomew's School, and Danemark / St Bede's." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="photos/08_C110.jpg" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%237a2e2e'/><text x='50%' y='66%' text-anchor='middle' font-family='Georgia,serif' font-size='58' fill='%23f8f5ef'>W</text></svg>" />
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #fffdf9;
+      --surface-alt: #efeae0;
+      --ink: #22201d;
+      --muted: #655e54;
+      --border: #ddd5c7;
+      --accent: #7a2e2e;
+      --accent-soft: #f5e7e7;
+      --confirmed-bg: #e4f2e8;
+      --confirmed-ink: #1f5c35;
+      --confirmed-border: #b8dfc4;
+      --lead-bg: #fcf1dc;
+      --lead-ink: #7d4e08;
+      --lead-border: #ecd19b;
+      --unknown-bg: #eceae6;
+      --unknown-ink: #555049;
+      --unknown-border: #d5d0c7;
+      --shadow: 0 2px 10px rgba(34, 32, 29, 0.06);
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(180deg, #2b2622 0%, #3a332d 100%);
+      color: #f8f5ef;
+      padding: 2.5rem 1.5rem 2rem;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #d6c8b4;
+      margin-bottom: 0.4rem;
+    }
+
+    h1 {
+      margin: 0 0 0.6rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 3vw, 2.45rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: #ded6c8;
+      max-width: 780px;
+      font-size: 0.98rem;
+    }
+
+    .subtitle a {
+      color: #f3d299;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 0.55rem 0.95rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .stat-num {
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: #d6c8b4;
+    }
+
+    .controls-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 236, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.5rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .right-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .search-input, .sort-select {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 0.48rem 0.8rem;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .search-input {
+      width: 240px;
+      max-width: 100%;
+    }
+
+    .search-input:focus, .sort-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(122, 46, 46, 0.12);
+    }
+
+    main {
+      padding: 1.75rem 1.5rem 3.5rem;
+    }
+
+    .results-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(34, 32, 29, 0.1);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      background: #1b1917;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+
+    .thumb-wrap:hover img {
+      transform: scale(1.03);
+    }
+
+    .photo-num {
+      position: absolute;
+      top: 0.65rem;
+      left: 0.65rem;
+      background: rgba(24, 22, 20, 0.84);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .badge.confirmed {
+      background: var(--confirmed-bg);
+      color: var(--confirmed-ink);
+      border-color: var(--confirmed-border);
+    }
+
+    .badge.lead {
+      background: var(--lead-bg);
+      color: var(--lead-ink);
+      border-color: var(--lead-border);
+    }
+
+    .badge.unknown {
+      background: var(--unknown-bg);
+      color: var(--unknown-ink);
+      border-color: var(--unknown-border);
+    }
+
+    .card-body {
+      padding: 1.05rem 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .ref-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .card h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.1rem;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .orig-caption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      border-left: 3px solid var(--border);
+    }
+
+    .notes {
+      margin: 0.15rem 0 0;
+      font-size: 0.9rem;
+      color: #322e29;
+    }
+
+    .clues {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.25rem;
+    }
+
+    .clue-tag {
+      font-size: 0.75rem;
+      background: #f3efe6;
+      border: 1px solid var(--border);
+      color: #4b443c;
+      padding: 0.16rem 0.5rem;
+      border-radius: 5px;
+    }
+
+    .next-step {
+      margin-top: auto;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(16, 15, 14, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lb-panel {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 12px;
+      max-width: 1120px;
+      width: 100%;
+      max-height: 92vh;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (max-width: 860px) {
+      .lb-panel {
+        grid-template-columns: 1fr;
+        max-height: 94vh;
+        overflow-y: auto;
+      }
+    }
+
+    .lb-img-wrap {
+      background: #141311;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 320px;
+      max-height: 92vh;
+    }
+
+    .lb-img-wrap img {
+      max-width: 100%;
+      max-height: 90vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(20, 19, 17, 0.72);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .lb-nav:hover { background: var(--accent); }
+    .lb-prev { left: 0.75rem; }
+    .lb-next { right: 0.75rem; }
+
+    .lb-info {
+      padding: 1.4rem 1.5rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .lb-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.45rem;
+    }
+
+    .lb-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lb-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .lb-links a {
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="eyebrow">Winchester Local History Photo Investigation</div>
+      <h1>Winchester Unknown Photos — Location Archive</h1>
+      <p class="subtitle">
+        Location analysis of the 35 archival photographs (31 unique scenes) from Barrie Brinkman's
+        <a href="https://photos.google.com/share/AF1QipPgIENYhZ4l9d9JgdW8i-mX_4e5Qe5HWYceZCoOdzV9HYaeNffvVxrfboWIBTPhyw?key=eWJRTXFDMUhFV0ROQ0htLUhlRnBxZmFkYWEwd21R" target="_blank" rel="noopener">UNKOWNS Google Photos album</a>.
+        Click any photograph to inspect it at full size.
+      </p>
+      <div class="stats" id="statsBar"></div>
+    </div>
+  </header>
+
+  <div class="controls-wrap">
+    <div class="container controls">
+      <div class="filter-group" role="tablist" aria-label="Filter by confidence">
+        <button class="filter-btn active" data-filter="all">All Scenes (31)</button>
+        <button class="filter-btn" data-filter="confirmed">Confirmed / High Confidence</button>
+        <button class="filter-btn" data-filter="lead">Strong Leads</button>
+        <button class="filter-btn" data-filter="unknown">Unidentified</button>
+      </div>
+      <div class="right-controls">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search street, clue, reg plate, ID..." aria-label="Search photos" />
+        <select id="sortSelect" class="sort-select" aria-label="Sort order">
+          <option value="confidence">Sort: By Confidence</option>
+          <option value="album">Sort: Album Order (#1–#35)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="results-meta">
+      <span id="resultsCount"></span>
+      <span>Tip: Click any image for full-size view &middot; Use &larr; / &rarr; keys in lightbox</span>
+    </div>
+    <div class="grid" id="photoGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      No photographs match your current filter or search query.
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo details">
+    <div class="lb-panel">
+      <div class="lb-img-wrap">
+        <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">&#8249;</button>
+        <img id="lbImg" src="" alt="" />
+        <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">&#8250;</button>
+      </div>
+      <div class="lb-info">
+        <div class="lb-actions">
+          <button class="lb-btn" id="lbCopy">Copy link</button>
+          <button class="lb-btn" id="lbClose">Close (Esc)</button>
+        </div>
+        <div id="lbBadgeWrap"></div>
+        <h2 id="lbTitle" style="margin:0; font-family: Georgia, serif; font-size: 1.3rem;"></h2>
+        <div class="orig-caption" id="lbCaption"></div>
+        <p class="notes" id="lbNotes"></p>
+        <div class="lb-links" id="lbLinks"></div>
+        <div class="clues" id="lbClues"></div>
+        <div class="next-step" id="lbNextStep"></div>
+        <div style="font-size:0.78rem; color:var(--muted); margin-top:auto;">
+          File: <code id="lbFile"></code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Winchester Unknown Photos Archive &middot; Original album:
+    <a href="https://photos.google.com/share/AF1QipPgIENYhZ4l9d9JgdW8i-mX_4e5Qe5HWYceZCoOdzV9HYaeNffvVxrfboWIBTPhyw?key=eWJRTXFDMUhFV0ROQ0htLUhlRnBxZmFkYWEwd21R" target="_blank" rel="noopener" style="color:var(--accent);">UNKOWNS (Barrie Brinkman)</a>
+  </footer>
+
+  <script>
+    const PHOTOS = [
+      {
+        num: 14,
+        label: "#14",
+        ref: "A0040",
+        file: "photos/14_A0040.jpg",
+        status: "confirmed",
+        statusText: "Confirmed",
+        title: "Staple Gardens looking toward Ashburton Court (Elizabeth II Court)",
+        caption: "A0040 Staple Gardens with Ashburton Court on the horizon?",
+        notes: "Confirmed. The brutalist/modernist concrete office block with recessed grid windows and white-slatted top floor rising on the upper-right horizon is unmistakably Ashburton Court (now Elizabeth II Court, Hampshire County Council, Sussex Street). Shows single-storey workshops ('McCabe' sign, 'PRIVATE CAR PARK' plaque on flint wall) and c. 1979–80 cars (RHO 614M, GHO 319S, HNR 456V) shortly before redevelopment.",
+        clues: ["Ashburton Court", "Staple Gardens", "McCabe", "RHO 614M", "GHO 319S", "HNR 456V"],
+        nextStep: ""
+      },
+      {
+        num: 19,
+        label: "#19",
+        ref: "A0059",
+        file: "photos/19_A0059.jpg",
+        status: "confirmed",
+        statusText: "Confirmed",
+        title: "Hyde Close looking west toward Cromwell House (former Tax Office)",
+        caption: "A0059 Hyde Close looking towards the old Tax Office building on Andover Road?",
+        notes: "Confirmed. Looking straight up Hyde Close from near Hyde Street past Victorian bay-windowed brick terraces (left) and cottages (right). Directly closing the vista at the top of the street is Cromwell House (15 Andover Road), the 1960s 3-storey modernist office block that housed Winchester's Inland Revenue (Tax) Office, District Probate Registry, and DEFRA (now an NHS community hub).",
+        clues: ["Hyde Close", "Cromwell House", "15 Andover Road", "Inland Revenue"],
+        nextStep: ""
+      },
+      {
+        num: 20,
+        label: "#20",
+        ref: "A0060",
+        file: "photos/20_A0060.jpg",
+        status: "confirmed",
+        statusText: "Confirmed",
+        title: "St Bartholomew's National School, Hyde",
+        caption: "A0060 St Barthlomew School closed 1964?",
+        notes: "Confirmed. Victorian Gothic flint-and-brick school buildings off King Alfred Place / Saxon Road in Hyde. Closed as a primary school in the mid-1960s (merging with Holy Trinity into St Bede's on Gordon Road), used as a Hampshire County Council store, and demolished c. 1983 for retirement flats. Shares the exact same playground railings and tubular frame seen in Photo #33.",
+        clues: ["St Bartholomew's School", "Hyde", "King Alfred Place", "Demolished c. 1983"],
+        nextStep: ""
+      },
+      {
+        num: 33,
+        label: "#33",
+        ref: "A3936",
+        file: "photos/33_A3936.jpg",
+        status: "confirmed",
+        statusText: "Confirmed",
+        title: "St Bartholomew's School Playground, Hyde (looking toward Hyde Street)",
+        caption: "A3936 St Barthlomew School, Hyde playground, toilets on the left?",
+        notes: "Confirmed. Taken inside the exact same St Bartholomew's School playground as Photo #20 (identical vertical iron railings and tubular metal frame in the foreground). Looks past the low brick toilet block on the left across wooden fencing and flint walls toward the rear elevations of historic Hyde Street houses.",
+        clues: ["St Bartholomew's School", "Hyde Street", "Matches #20 railings"],
+        nextStep: ""
+      },
+      {
+        num: 34,
+        label: "#34",
+        ref: "A3937",
+        file: "photos/34_A3937.jpg",
+        status: "confirmed",
+        statusText: "Confirmed",
+        title: "Danemark School (now St Bede Primary) & Gordon Road Timber Yard",
+        caption: "A3937 Danemark School now St Bedes in Gordon Road?",
+        notes: "Confirmed. On the left is the unmistakable 1912 Edwardian red-brick school hall on Gordon Road (now St Bede C of E Primary School, opened 1966). Directly across the tarmac playground on the right stand four large timber-boarded/corrugated sheds of the Gordon Road timber yard (documented on 1953 aerials; cleared for housing in the mid-1980s).",
+        clues: ["Danemark School", "St Bede Primary", "Gordon Road", "Timber Yard"],
+        nextStep: ""
+      },
+      {
+        num: 18,
+        label: "#18",
+        ref: "A0057",
+        file: "photos/18_A0057.jpg",
+        status: "confirmed",
+        statusText: "Confirmed",
+        title: "Park Avenue — Winchester School of Art (1960s studio pavilions)",
+        caption: "A0057 Park Avenue, old Art College?",
+        notes: "Confirmed. Straight tree-lined tarmac footpath along Park Avenue (beside North Walls Recreation Ground) with low horizontal rail fencing and the mid-1960s Hampshire County Architect single-storey flat-roofed concrete-block and timber-fascia studio pavilions of Winchester School of Art (opened 1966), with an older dark pitched hut beyond.",
+        clues: ["Park Avenue", "Winchester School of Art", "North Walls", "1965–66 campus"],
+        nextStep: ""
+      },
+      {
+        num: 10,
+        label: "#10",
+        ref: "A0036",
+        file: "photos/10_A0036.jpg",
+        status: "confirmed",
+        statusText: "High Confidence",
+        title: "Derelict Brick-and-Flint Yard / Wood Yard behind Danemark School, Gordon Road",
+        caption: "A0036 Wood yard behind Danemark School in Gordon Road?",
+        notes: "Strongly supported. First of two views (with #12) of a partially demolished brick-and-flint walled industrial yard with corrugated-iron pitched sheds and bare steel roof trusses, matching the Gordon Road timber yard site adjoining Danemark / St Bede's School (seen intact in #34) during its mid-1980s clearance.",
+        clues: ["Gordon Road", "Timber / Wood Yard", "Pairs with #12 & #34"],
+        nextStep: ""
+      },
+      {
+        num: 12,
+        label: "#12",
+        ref: "A0038",
+        file: "photos/12_A0038.jpg",
+        status: "confirmed",
+        statusText: "High Confidence",
+        title: "Derelict Brick-and-Flint Yard / Wood Yard (second angle), Gordon Road",
+        caption: "A0038 Wood yard behind Danemark School in Gordon Road?",
+        notes: "Strongly supported. Second angle of the exact same partially demolished brick-and-flint walled yard as Photo #10, looking slightly further right to show a wooden doorway, bare roof trusses, tall flue behind, adjoining slate-roofed outbuilding, and a light-coloured 2-storey house gable in the background.",
+        clues: ["Gordon Road", "Timber / Wood Yard", "Pairs with #10 & #34"],
+        nextStep: ""
+      },
+      {
+        num: 11,
+        label: "#11 / #35",
+        ref: "A0037 / A3946",
+        file: "photos/11_A0037.jpg",
+        status: "confirmed",
+        statusText: "High Confidence",
+        title: "Staple Gardens Corner & Garage Forecourt",
+        caption: "A0037 Staple Gardens (duplicate: #35 A3946)",
+        notes: "High confidence. Part of the consecutive A0037–A0045 Staple Gardens survey alongside confirmed Photo #14. A modern multi-storey office block peeks behind the right-hand corner of the brick house (consistent with the Staple Gardens / Tower Street / Ashburton Court area). Parked car PRV 445S is a 1977/78 Hampshire registration.",
+        clues: ["Staple Gardens", "PRV 445S (1977/78)", "Duplicate of #35"],
+        nextStep: ""
+      },
+      {
+        num: 13,
+        label: "#13",
+        ref: "A0039",
+        file: "photos/13_A0039.jpg",
+        status: "confirmed",
+        statusText: "High Confidence",
+        title: "Cross Street / Staple Gardens Area (Site of Bilberry Court)",
+        caption: "A0039 Cross Street demolished now Bilberry Court",
+        notes: "High confidence. Part of the A0037–A0045 Staple Gardens survey. Note that Bilberry Court stands on Staple Gardens over the historic Cross Street / Tower Street footprint, matching this pre-redevelopment view of the curving lane and brick-and-flint house with semicircular arched doorway.",
+        clues: ["Cross Street", "Bilberry Court", "Staple Gardens"],
+        nextStep: ""
+      },
+      {
+        num: 16,
+        label: "#16",
+        ref: "A0045",
+        file: "photos/16_A0045.jpg",
+        status: "confirmed",
+        statusText: "High Confidence",
+        title: "Staple Gardens — White-Painted House, Garage & Garden Wall",
+        caption: "A0045 Staple Gardens",
+        notes: "High confidence. Part of the same A0037–A0045 Staple Gardens sequence. Shows a 2.5-storey white-painted house with dark timber-mullioned casement windows, hipped attic dormers, tall brick end-gable, and a white-painted garage with alternating black/white quoins beside a high Flemish-bond brick garden wall.",
+        clues: ["Staple Gardens", "A0037–A0045 survey"],
+        nextStep: ""
+      },
+      {
+        num: 7,
+        label: "#7",
+        ref: "C109 (5010)",
+        file: "photos/07_C109.jpg",
+        status: "confirmed",
+        statusText: "Confirmed",
+        title: "William Hume Rothery West's Fish Shop, 51 Andover Road, Winchester (Panel 1: 'P.E.69')",
+        caption: "C109 Unknown - Curtis (5010 Unknown Shop 1971.jpg)",
+        notes: "Confirmed! Stallriser of William Hume Rothery West's ('Will West') fish shop at 51 Andover Road, Winchester (operated 1908–1945; West previously worked as diver's attendant to William Walker on the Winchester Cathedral underpinning). Hand-painted Carter & Co. / Poole Pottery tiles showing Poole fishing smack P.E.69 off chalk cliffs beside a leaded stained-glass 'W' light. Confirmed by Dorset History Centre Poole Pottery Archive (D-PPY/E/3: 'articles on painted tiles at fish shop, Andover Road, Winchester'). Demolished in the 1970s; tiles and stained glass were preserved for the Winchester museum.",
+        clues: ["51 Andover Road", "Will West (1908–1945)", "Carter & Co. / Poole Pottery", "Dorset Archive D-PPY/E/3", "P.E.69"],
+        link: { label: "Dorset History Centre — Poole Pottery Archive (D-PPY/E/3)", url: "https://archive-catalogue.dorsetcouncil.gov.uk/records/D-PPY/E/3" },
+        nextStep: ""
+      },
+      {
+        num: 8,
+        label: "#8",
+        ref: "C110 (5011)",
+        file: "photos/08_C110.jpg",
+        status: "confirmed",
+        statusText: "Confirmed",
+        title: "William Hume Rothery West's Fish Shop, 51 Andover Road, Winchester (Panel 2: 'WILL WEST')",
+        caption: "C110 Unknown - Curtis (5011 Unknown Shop 1971.jpg)",
+        notes: "Confirmed! Central Carter & Co. / Poole Pottery tile panel of William Hume Rothery West's fish shop at 51 Andover Road, Winchester (1908–1945), flanked by leaded stained-glass 'W' basement lights. Depicts a steam trawler and a foreground buoy lettered 'WILL WEST'. Photographed in 1971 shortly before the building's 1970s demolition; original tiles and stained glass were later preserved for the local Winchester museum (Dorset History Centre ref. D-PPY/E/3).",
+        clues: ["51 Andover Road", "WILL WEST", "Carter & Co. / Poole Pottery", "Dorset Archive D-PPY/E/3", "Pairs with #7"],
+        link: { label: "Dorset History Centre — Poole Pottery Archive (D-PPY/E/3)", url: "https://archive-catalogue.dorsetcouncil.gov.uk/records/D-PPY/E/3" },
+        nextStep: ""
+      },
+      {
+        num: 9,
+        label: "#9",
+        ref: "C170 (8006)",
+        file: "photos/09_C170.jpg",
+        status: "lead",
+        statusText: "Strong Lead",
+        title: "'Country Vogue' Knitwear Boutique (Tel. 4186 / Alresford)",
+        caption: "C170 Unknown - Curtis (8006 Unknown.jpg)",
+        notes: "Boutique shop window with pine-panelled interior, Flemish-bond brick pier on the right (dark blue-grey headers), black nameplate reading 'Country Vogue', and notice board: 'COUNTRY VOGUE / EXHIBITION OF KNIT WEAR BY FLORENCE HALL / MELISSA WARREN / 10AM – 5PM / TEL. 4186 OR ... ALRESFO[RD]...'. The 4-digit phone number 4186 paired with an Alresford alternative strongly points to Winchester or New Alresford c. 1968–75.",
+        clues: ["Country Vogue", "Florence Hall", "Melissa Warren", "Tel. 4186", "Alresford"],
+        nextStep: "Next step: Look up Winchester telephone number 4186 or 'Country Vogue' in c. 1970 Winchester / Alresford directories."
+      },
+      {
+        num: 15,
+        label: "#15",
+        ref: "A0043",
+        file: "photos/15_A0043.jpg",
+        status: "lead",
+        statusText: "Strong Lead",
+        title: "Georgian Country House — Entrance Front with Heraldic Wrought-Iron Overthrow",
+        caption: "A0043 unknown",
+        notes: "Almost certainly the entrance front of the same grand 3-storey red-brick Georgian mansion shown in Photo #17. Features a U-shaped forecourt with advancing 3-storey side wings, 5-bay recessed centre with 3-bay pediment, Doric doorcase with triglyph frieze and fanlight, weathered brick gate piers with urns, and an ornate wrought-iron overthrow bearing a coat of arms supported by two rampant beasts. Ruled out: Serle's House (straight 7-bay front), Bramdean House (2 storeys), Old Alresford House (7 bays).",
+        clues: ["Pairs with #17", "Wrought-iron overthrow", "Coat of arms", "U-shaped forecourt"],
+        nextStep: "Next step: Identify the coat of arms in the wrought-iron overthrow to pinpoint the Hampshire estate."
+      },
+      {
+        num: 17,
+        label: "#17",
+        ref: "A0046",
+        file: "photos/17_A0046.jpg",
+        status: "lead",
+        statusText: "Strong Lead",
+        title: "Georgian Country House — 9-Bay Pedimented Garden Front",
+        caption: "A0046 unknown",
+        notes: "Garden elevation matching Photo #15: 3-storey, 9-bay (3+3+3) red-brick elevation with identical 3-bay central pediment, square attic windows, wide flight of stone steps to a central glazed door flanked by clipped yew bushes, and a single-storey wing with a Venetian window on the right.",
+        clues: ["Pairs with #15", "9 bays (3+3+3)", "Venetian window wing", "Stone garden steps"],
+        nextStep: "Next step: Cross-reference with Hampshire Grade I / II* listed 9-bay Georgian country houses."
+      },
+      {
+        num: 31,
+        label: "#31",
+        ref: "A3002",
+        file: "photos/31_A3002.jpg",
+        status: "lead",
+        statusText: "Plausible Match",
+        title: "Wyke Mark, Dean Lane, Weeke (Victorian/Edwardian Mansion with Lawn Cannon)",
+        caption: "A3002 Wyke Mark on Dean Lane, Weeke?",
+        notes: "Historically, Wyke Mark was a substantial early-20th-century house on Dean Lane, Weeke (later an old people's home, demolished c. 2001–03 for the Cognatum Estates retirement complex). Photo shows a flint-and-brick Gothic/Jacobean mansion with twin shaped gables, 3-storey canted corner bay, pillared porch, and a distinctive white flagpole and wheeled field gun/cannon on a plinth on the lawn.",
+        clues: ["Wyke Mark", "Dean Lane, Weeke", "Lawn cannon & flagpole", "Demolished c. 2001–03"],
+        nextStep: "Next step: Compare with Weeke History Society (weekehistory.co.uk) archival photographs of Wyke Mark."
+      },
+      {
+        num: 23,
+        label: "#23",
+        ref: "A1908",
+        file: "photos/23_A1908.jpg",
+        status: "lead",
+        statusText: "Plausible Match",
+        title: "Georgian Brick Townhouse — Possibly Colebrook Street (1920s)",
+        caption: "A1908 Possibly Colebrook St opposite the back of the City Offices - 1920s?",
+        notes: "Very plausible for Colebrook Street, Winchester. 2-storey Flemish-bond brick townhouse with dark/burnt headers, white corner quoins, deep flat plat-band, dentil eaves cornice, radial semicircular fanlight over the front door, and a rubble-stone wall with timber side-passage door on the left — closely matching listed Georgian houses along Colebrook Street.",
+        clues: ["Colebrook Street", "Radial fanlight", "Flemish bond", "1920s"],
+        nextStep: "Next step: Check surviving listed houses on the south side of Colebrook Street opposite the City Offices."
+      },
+      {
+        num: 24,
+        label: "#24 / #28",
+        ref: "A1916 / A2920",
+        file: "photos/24_A1916.jpg",
+        status: "lead",
+        statusText: "Plausible Match",
+        title: "Narrow Cottage Lane — Possibly Hyde Church Path (c. 1900–1920)",
+        caption: "A1916 Hyde Church Path with St Barthlomews in the background? (duplicate: #28 A2920)",
+        notes: "Plausible for Hyde Church Path. Early B&W photograph looking down a narrow paved lane past low-eaved weathered cottages with exterior wooden window shutters toward a wooden gate and a taller light-coloured building/tower in the upper-right distance (consistent with St Bartholomew's Church).",
+        clues: ["Hyde Church Path", "St Bartholomew's", "Shuttered cottages", "Duplicate of #28"],
+        nextStep: "Next step: Compare against early 1900s OS maps of Hyde Church Path cottages."
+      },
+      {
+        num: 1,
+        label: "#1",
+        ref: "H048",
+        file: "photos/01_H048.jpg",
+        status: "lead",
+        statusText: "Strong Lead",
+        title: "Massive Brick Bridge Abutment Demolition with Road Roller (1950s–60s)",
+        caption: "H048 Unknown Scene with Steam Roller",
+        notes: "Shows the demolition/excavation of a massive brick bridge abutment (two tall recessed bays, central pier, splayed brick wing walls) cut into a steep chalk embankment beside a newly rolled road, with a road roller (right) and crawler digger (left). Strongly resembles a 1950s–60s Didcot, Newbury & Southampton Railway (DNSR) bridge demolition near Winchester (e.g., Bar End / Chesil / Worthy) or Winchester Bypass (A33) chalk-cutting roadworks.",
+        clues: ["DNSR Railway", "Chalk embankment", "Road roller", "Bridge demolition"],
+        nextStep: "Next step: Check Hampshire Archives DNSR demolition & Winchester Bypass road-widening albums."
+      },
+      {
+        num: 21,
+        label: "#21",
+        ref: "A1902",
+        file: "photos/21_A1902.jpg",
+        status: "lead",
+        statusText: "Plausible Match",
+        title: "Suburban / Arterial Road with Barn & Swan-Neck Lamppost — Winnall Manor Road?",
+        caption: "A1902 Winnal Manor Road - 1960s?",
+        notes: "Plausible for Winnall Manor Road in the late 1950s/early 1960s before industrial/housing expansion. Wide road with concrete swan-neck lamppost, long brick/timber barn or agricultural building behind a picket fence, advertising hoarding, and mature trees. Two black ink arrows drawn on the print appear to mark a proposed road-widening or verge line.",
+        clues: ["Winnall Manor Road", "Concrete lamppost", "Road-widening arrows", "Late 1950s–60s"],
+        nextStep: "Next step: Check 1950s–60s Winchester City Engineer road-improvement files for Winnall Manor Road."
+      },
+      {
+        num: 22,
+        label: "#22",
+        ref: "A1907",
+        file: "photos/22_A1907.jpg",
+        status: "lead",
+        statusText: "Plausible Match",
+        title: "Ivy-Clad Brick House with Picket Fence — Bar End (c. 1900)?",
+        caption: "A1907 House at Bar End - Ca 1900 ?",
+        notes: "2-storey Georgian/Victorian brick house with stone corner quoins, 6-over-6 sash windows, central gabled glazed porch, heavy climbing ivy, and white picket fence. Edwardian dress of the three women confirms the c. 1900 date; exact Bar End address not independently verified.",
+        clues: ["Bar End", "c. 1900", "Stone quoins", "Glazed porch"],
+        nextStep: "Next step: Compare against pre-demolition Bar End Road / Chesil house surveys."
+      },
+      {
+        num: 27,
+        label: "#27",
+        ref: "A2729",
+        file: "photos/27_A2729.jpg",
+        status: "lead",
+        statusText: "Distinctive Architecture",
+        title: "Stepped Pair of 1.5-Storey Brick Cottages with Diamond-Leaded Casements",
+        caption: "A2729 unknown",
+        notes: "Very distinctive pair of 1.5-storey old red-brick cottages stepped up a steep grassy bank, with clay-tile half-hipped roofs, tall brick chimney stacks, and diamond-leaded casement windows set in half-dormers breaking the eaves. Distinctive enough to be recognised in a Winchester suburb or nearby village (e.g., St Cross, Chesil/St Giles Hill, Twyford, Compton, Hursley, or the Itchen Valley).",
+        clues: ["Diamond-leaded windows", "Half-hipped roof", "Stepped on grassy bank"],
+        nextStep: "Next step: Share with Winchester / Itchen Valley local history groups — these cottages are likely still standing."
+      },
+      {
+        num: 2,
+        label: "#2",
+        ref: "W114",
+        file: "photos/02_W114.jpg",
+        status: "unknown",
+        statusText: "Unidentified",
+        title: "W.C.C. 1950s Survey — 3-Cottage Brick Terrace with Knapped Flint Panels",
+        caption: "W114 Unknown 1 - W.C.C. - 1950s",
+        notes: "Winchester City Council 1950s housing/slum-clearance survey photo of a 2-storey Victorian brick terrace of 3 cottages with arched white door heads, flat splayed window lintels, and two distinctive horizontal rectangular panels of knapped flintwork set into the blind right-hand end bay. Likely in central Winchester clearance zones (The Brooks, Middle/Lower Brook St, Wales St, Hyde, or Chesil).",
+        clues: ["W.C.C. 1950s survey", "Knapped flint panels", "Arched door heads"],
+        nextStep: "Next step: Check Winchester City Council 1950s Compulsory Purchase / Clearance Area albums."
+      },
+      {
+        num: 3,
+        label: "#3",
+        ref: "C013 (1013)",
+        file: "photos/03_C013.jpg",
+        status: "unknown",
+        statusText: "Unidentified",
+        title: "Rear of Victorian Brick Terrace across Car Park (1978)",
+        caption: "C013 Unknown - Curtis - 1978 (1013 Unknown 1978.jpg)",
+        notes: "Colour slide (1978) looking across an informal gravel car park and buddleia bank toward the rear of a long 2-storey red-brick Victorian terrace with slate roof and a white-rendered hipped-roof house on the right. Parked cars: Rover P6 V8 (left) and dark Lancia Beta Coupé with UK plate LNP 483N (1974/75 reg).",
+        clues: ["1978", "LNP 483N", "Rover P6 V8", "Rear of Victorian terrace"],
+        nextStep: ""
+      },
+      {
+        num: 4,
+        label: "#4",
+        ref: "C041 (2021x)",
+        file: "photos/04_C041.jpg",
+        status: "unknown",
+        statusText: "Unidentified",
+        title: "Rooftop Chimney Demolition on Slate Mansard Roof — Frame 1 (1978)",
+        caption: "C041 Unknown - Curtis - 1978 (2021x.jpg)",
+        notes: "First of a 3-photo sequence (#4–#6) showing workmen dismantling red-brick chimney stacks on a steep grey slate mansard/parapet roof. No street-level or skyline landmarks visible to pinpoint the building.",
+        clues: ["1978", "Mansard roof", "Sequence with #5 & #6"],
+        nextStep: ""
+      },
+      {
+        num: 5,
+        label: "#5",
+        ref: "C042 (2022x)",
+        file: "photos/05_C042.jpg",
+        status: "unknown",
+        statusText: "Unidentified",
+        title: "Rooftop Chimney Demolition — Frame 2 (1978)",
+        caption: "C042 Unknown - Curtis - 1978 (2022x.jpg)",
+        notes: "Second frame of the same rooftop chimney demolition as Photo #4, moments later with a brick falling down the slate slope and a third workman visible on the right.",
+        clues: ["1978", "Sequence with #4 & #6"],
+        nextStep: ""
+      },
+      {
+        num: 6,
+        label: "#6",
+        ref: "C043 (2023x)",
+        file: "photos/06_C043.jpg",
+        status: "unknown",
+        statusText: "Unidentified",
+        title: "Rooftop Chimney Demolition — Frame 3 (1978)",
+        caption: "C043 Unknown - Curtis - 1978 (2023x.jpg)",
+        notes: "Third frame of the same demolition site as Photos #4–#5, showing the same workmen with a wheelbarrow of bricks, scaffolding, and tall red-brick party wall.",
+        clues: ["1978", "Sequence with #4 & #5"],
+        nextStep: ""
+      },
+      {
+        num: 29,
+        label: "#26 / #29",
+        ref: "A1918 / A2921",
+        file: "photos/29_A2921.jpg",
+        status: "unknown",
+        statusText: "Unidentified",
+        title: "Toddler in Bonnet in front of Long Rendered 2-Storey Terrace (1930s–40s)",
+        caption: "A2921 unknown, child (cropped duplicate: #26 A1918)",
+        notes: "Full uncropped scan of Photo #26 showing a toddler in a knitted bonnet and harness sitting on a kerb/stone in front of a long 2-storey light-rendered terrace of cottages (same location as #25 / #30).",
+        clues: ["1930s–40s", "Same terrace as #25/#30", "Uncropped scan of #26"],
+        nextStep: ""
+      },
+      {
+        num: 30,
+        label: "#25 / #30",
+        ref: "A1917 / A2922",
+        file: "photos/30_A2922.jpg",
+        status: "unknown",
+        statusText: "Unidentified",
+        title: "Two Children in front of Long Rendered 2-Storey Terrace (1930s–40s)",
+        caption: "A2922 unknown, children (cropped duplicate: #25 A1917)",
+        notes: "Full uncropped scan of Photo #25 showing a smiling girl and young boy standing in front of the exact same long 2-storey light-rendered terrace as Photo #29, with pitched roofs and twin chimneys behind.",
+        clues: ["1930s–40s", "Same terrace as #26/#29", "Uncropped scan of #25"],
+        nextStep: ""
+      },
+      {
+        num: 32,
+        label: "#32",
+        ref: "A3920",
+        file: "photos/32_A3920.jpg",
+        status: "unknown",
+        statusText: "Unidentified",
+        title: "Excavated Trench Beneath Horse Chestnut Tree on Chalk Downland",
+        caption: "A3920 unknown",
+        notes: "Narrow excavated utility or archaeological trench cut straight through chalky soil beneath a large mature horse chestnut tree in full summer leaf, with open chalk downland/embankment behind. No identifying buildings visible.",
+        clues: ["Chalk trench", "Horse chestnut", "No buildings"],
+        nextStep: ""
+      }
+    ];
+
+    const STATUS_RANK = { confirmed: 0, lead: 1, unknown: 2 };
+    let activeFilter = "all";
+    let searchQuery = "";
+    let sortMode = "confidence";
+    let currentFiltered = [];
+    let lbIndex = -1;
+
+    const grid = document.getElementById("photoGrid");
+    const emptyState = document.getElementById("emptyState");
+    const resultsCount = document.getElementById("resultsCount");
+    const statsBar = document.getElementById("statsBar");
+
+    function renderStats() {
+      const confirmed = PHOTOS.filter(p => p.status === "confirmed").length;
+      const leads = PHOTOS.filter(p => p.status === "lead").length;
+      const unknown = PHOTOS.filter(p => p.status === "unknown").length;
+      statsBar.innerHTML = `
+        <div class="stat"><span class="stat-num">31</span><span class="stat-label">Unique Scenes (35 total)</span></div>
+        <div class="stat"><span class="stat-num">${confirmed}</span><span class="stat-label">Confirmed / High Confidence</span></div>
+        <div class="stat"><span class="stat-num">${leads}</span><span class="stat-label">Strong Leads / Plausible</span></div>
+        <div class="stat"><span class="stat-num">${unknown}</span><span class="stat-label">Unidentified</span></div>
+      `;
+    }
+
+    function getFiltered() {
+      const q = searchQuery.trim().toLowerCase();
+      let list = PHOTOS.filter(p => {
+        if (activeFilter !== "all" && p.status !== activeFilter) return false;
+        if (!q) return true;
+        const hay = [p.label, p.ref, p.title, p.caption, p.notes, p.nextStep, ...p.clues].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+      if (sortMode === "album") {
+        list.sort((a, b) => a.num - b.num);
+      } else {
+        list.sort((a, b) => (STATUS_RANK[a.status] - STATUS_RANK[b.status]) || (a.num - b.num));
+      }
+      return list;
+    }
+
+    function render() {
+      currentFiltered = getFiltered();
+      resultsCount.textContent = `Showing ${currentFiltered.length} of ${PHOTOS.length} unique scenes`;
+      if (currentFiltered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.style.display = "block";
+        return;
+      }
+      emptyState.style.display = "none";
+      grid.innerHTML = currentFiltered.map((p, idx) => `
+        <article class="card">
+          <div class="thumb-wrap" data-idx="${idx}" title="Click to enlarge">
+            <img src="${p.file}" alt="${escapeHtml(p.title)}" loading="lazy" />
+            <span class="photo-num">${p.label}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="badge ${p.status}">${p.statusText}</span>
+              <span class="ref-code">${p.ref}</span>
+            </div>
+            <h2>${escapeHtml(p.title)}</h2>
+            <div class="orig-caption"><strong>Album caption:</strong> ${escapeHtml(p.caption)}</div>
+            <p class="notes">${escapeHtml(p.notes)}</p>
+            ${p.clues.length ? `<div class="clues">${p.clues.map(c => `<span class="clue-tag">${escapeHtml(c)}</span>`).join("")}</div>` : ""}
+            ${p.nextStep ? `<div class="next-step">${escapeHtml(p.nextStep)}</div>` : ""}
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".thumb-wrap").forEach(el => {
+        el.addEventListener("click", () => openLightbox(Number(el.dataset.idx)));
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    // Lightbox logic
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbCaption = document.getElementById("lbCaption");
+    const lbNotes = document.getElementById("lbNotes");
+    const lbLinks = document.getElementById("lbLinks");
+    const lbClues = document.getElementById("lbClues");
+    const lbNextStep = document.getElementById("lbNextStep");
+    const lbBadgeWrap = document.getElementById("lbBadgeWrap");
+    const lbFile = document.getElementById("lbFile");
+    const lbCopy = document.getElementById("lbCopy");
+
+    function openLightbox(idx, updateHash = true) {
+      lbIndex = idx;
+      const p = currentFiltered[lbIndex];
+      if (!p) return;
+      lbImg.src = p.file;
+      lbImg.alt = p.title;
+      lbTitle.textContent = `${p.label} — ${p.title}`;
+      lbCaption.innerHTML = `<strong>Original caption:</strong> ${escapeHtml(p.caption)}`;
+      lbNotes.textContent = p.notes;
+      lbLinks.innerHTML = p.link
+        ? `<a href="${p.link.url}" target="_blank" rel="noopener">${escapeHtml(p.link.label)} &nearr;</a>`
+        : "";
+      lbBadgeWrap.innerHTML = `<span class="badge ${p.status}">${p.statusText}</span> <span class="ref-code" style="margin-left:0.4rem;">${p.ref}</span>`;
+      lbClues.innerHTML = p.clues.map(c => `<span class="clue-tag">${escapeHtml(c)}</span>`).join("");
+      lbNextStep.textContent = p.nextStep || "";
+      lbNextStep.style.display = p.nextStep ? "block" : "none";
+      lbFile.textContent = p.file;
+      lbCopy.textContent = "Copy link";
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+      if (updateHash) history.replaceState(null, "", `#photo-${p.num}`);
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+      if (location.hash.startsWith("#photo-")) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    }
+
+    function openFromHash() {
+      const m = location.hash.match(/^#photo-(\d+)$/);
+      if (!m) return;
+      const num = Number(m[1]);
+      const idx = currentFiltered.findIndex(p => p.num === num);
+      if (idx !== -1) openLightbox(idx, false);
+    }
+
+    lbCopy.addEventListener("click", async () => {
+      const url = location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        lbCopy.textContent = "Copied!";
+        setTimeout(() => { lbCopy.textContent = "Copy link"; }, 1800);
+      } catch {
+        prompt("Copy link to this photo:", url);
+      }
+    });
+
+    function stepLightbox(delta) {
+      if (!currentFiltered.length) return;
+      lbIndex = (lbIndex + delta + currentFiltered.length) % currentFiltered.length;
+      openLightbox(lbIndex);
+    }
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", () => stepLightbox(-1));
+    document.getElementById("lbNext").addEventListener("click", () => stepLightbox(1));
+    lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", e => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", e => {
+      sortMode = e.target.value;
+      render();
+    });
+
+    renderStats();
+    render();
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+  </script>
+</body>
+</html>
